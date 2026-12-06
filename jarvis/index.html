@@ -7,7 +7,7 @@
 <title>JARVIS — Personal Control Center</title>
 <style>
 :root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#243550;--text:#edf3ff;--muted:#91a2bd;--blue:#9fc5ff;--green:#8de0b3;--amber:#f1ca82;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3150 0,transparent 38%),var(--bg);color:var(--text);min-height:100vh}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -8%,#244a78 0,transparent 36%),radial-gradient(ellipse at 5% 55%,#102b49 0,transparent 34%),linear-gradient(135deg,#060b14,#0a1423 58%,#080d18);color:var(--text);min-height:100vh;background-attachment:fixed}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#7897bd22 1px,transparent 1px),linear-gradient(90deg,#7897bd22 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}.shell{position:relative}.orb{animation:orbPulse 4s ease-in-out infinite}.panel,.stat{backdrop-filter:blur(14px);box-shadow:0 14px 44px #0004;transition:border-color .2s,transform .2s}.panel:hover{border-color:#42618a}.primary{transition:transform .15s,box-shadow .15s}.primary:hover{transform:translateY(-1px);box-shadow:0 7px 22px #80b4fa33}.pill{background:#0b1728aa}@keyframes orbPulse{0%,100%{box-shadow:0 0 20px #4787d644,inset 0 0 12px #4787d644}50%{box-shadow:0 0 38px #4787d688,inset 0 0 20px #4787d677}}
 button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1280px;margin:auto;padding:28px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px}.orb{width:42px;height:42px;border-radius:50%;border:1px solid #78a9e8;box-shadow:0 0 28px #4787d655,inset 0 0 15px #4787d655;display:grid;place-items:center;color:var(--blue);font-size:20px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:700}.brand h1{font-size:23px;letter-spacing:.08em;margin:3px 0 0}.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
 .hero{padding:32px 0 24px}.hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);max-width:650px;line-height:1.6}
@@ -41,10 +41,17 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.6}.assistant-box{b
  </main>
  <aside>
   <section class="panel"><div class="panel-head"><h3>Ask JARVIS</h3><span class="sub">Gemini AI · chat only</span></div>
-   <div class="assistant-box"><p>Chat with Gemini. JARVIS is chat-only for now; it cannot control your accounts or computer.</p>
-    <div id="chatMessages" aria-live="polite" style="max-height:300px;overflow:auto;margin-bottom:12px"><div class="assistant-response">JARVIS is online. Ask me something.</div></div>
-    <form id="askForm" class="row"><input class="field" id="askInput" maxlength="2000" placeholder="Message JARVIS..." required><button class="primary">Ask</button></form>
-    <div class="assistant-response" id="answer" aria-live="polite">Ready · Gemini free-tier model configured.</div>
+   <div class="assistant-box"><p>Secure Gemini session · JARVIS chat only.</p>
+    <section id="loginPanel">
+     <form id="authForm" class="row"><input class="field" id="accessPassword" type="password" maxlength="256" autocomplete="current-password" placeholder="JARVIS access password" required><button class="primary">Unlock</button></form>
+     <div class="assistant-response" id="authStatus" aria-live="polite">Enter your server-configured access password to unlock chat.</div>
+    </section>
+    <section id="chatPanel" hidden>
+     <div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="quiet" id="logoutButton" type="button">Lock session</button></div>
+     <div id="chatMessages" aria-live="polite" style="max-height:300px;overflow:auto;margin-bottom:12px"><div class="assistant-response">JARVIS is online. Ask me something.</div></div>
+     <form id="askForm" class="row"><input class="field" id="askInput" maxlength="2000" placeholder="Message JARVIS..." required><button class="primary">Ask</button></form>
+    </section>
+    <div class="assistant-response" id="answer" aria-live="polite">Checking server…</div>
    </div>
   </section>
   <section class="panel"><div class="panel-head"><h3>System connections</h3><span class="sub">Current status</span></div>
